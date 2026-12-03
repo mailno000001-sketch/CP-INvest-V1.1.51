@@ -1,0 +1,20 @@
+{
+  "identifier": "default",
+  "platforms": ["windows", "linux", "macOS"],
+  "description": "Desktop capability for the main window. The UI is the Next.js app served by the local app-server sidecar on 127.0.0.1. It does not call shell IPC itself (the shell:allow-execute grant is scoped to the app-server sidecar binary only, covering the Rust side's spawn), but the alert bell uses the web Notification API (notification:default routes it to native Windows toasts) and the updater permission enables JS-side check() calls if the UI ever wants them.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "binaries/app-server",
+          "sidecar": true
+        }
+      ]
+    },
+    "notification:default",
+    "updater:default"
+  ]
+}
